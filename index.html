@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        .bar{
+            display: flex;
+            width: fit-content;
+            flex-direction: column;
+            gap: 5px;
+            border: 0px solid red;
+            position: absolute;
+            padding: 20px;
+            background-color: lightgray;
+            text-align: center;
+        }
+        .block-connection{
+            border: 1px solid rgb(0, 0, 0);
+            padding: 10px;
+            background-color: lightblue;
+            width:40px;
+        }
+
+       #svg { pointer-events: none; }
+#svg path { pointer-events: stroke; }
+
+#svg path:hover {
+  stroke: red;
+  stroke-width: 4;
+}
+.noselect {
+  /* block text selection */
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* old Edge/IE */
+  user-select: none;
+
+  /* choose the cursor you want */
+  cursor: default;  /* or pointer, move, crosshair, etc. */
+}
+    </style>
+</head>
+<body>
+
+    <svg id="svg" style="position:absolute; top:0; left:0; width:100%; height:100%;z-index:9999"></svg>
+
+<script src="block_connection.js"></script>
+
+
+    <script>
+        
+    
+
+        bars.push({name:"b1",points:["b1_c1","b1_c2","b1_c3","b1_c4","b1_c5"],x:30,y:30});
+        bars.push({name:"b2",points:["b2_c1","b2_c2","b2_c3","b2_c4","b2_c5"],x:200,y:30});
+        bars.push({name:"b3",points:["b3_c1","b3_c2"],x:400,y:160});
+        connections.push(["b1_c1","b2_c3"]);
+        connections.push(["b1_c2","b2_c4"]);
+        connections.push(["b1_c5","b2_c5"]);
+        connections.push(["b2_c1","b3_c1"]);
+        connections.push(["b2_c5","b3_c2"]);
+        create_connection_diagram(bars,connections,lines,document.getElementById("svg"));
+
+     
+    </script>
+</body>
+</html>
